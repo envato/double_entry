@@ -9,8 +9,8 @@ module DoubleEntry
         order('created_at DESC').limit(1).pluck(:last_line_id).first || 0
       end
 
-      def self.perform!(fixer: nil)
-        new.perform(fixer: fixer)
+      def self.perform!(fixer: nil, lines_to_check: nil)
+        new.perform(fixer: fixer, lines_to_check: lines_to_check)
       end
 
       def perform(fixer: nil, lines_to_check: nil)
