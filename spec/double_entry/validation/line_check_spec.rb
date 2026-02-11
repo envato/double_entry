@@ -123,6 +123,35 @@ module DoubleEntry
           expect(LineCheck.table_name).to eq 'double_entry_line_checks'
         end
       end
+
+      describe '#perform with lines_to_check' do
+        context 'Given a user with 100 dollars' do
+          before { create(:user, savings_balance: Money.new(100_00)) }
+
+          it 'detects errors in the provided lines' do
+            DoubleEntry::Line.order(:id).limit(1).update_all('balance = balance + 1')
+            lines_to_check = DoubleEntry::Line.where(id: DoubleEntry::Line.first.id)
+            line_check = LineCheck.new.perform(lines_to_check: lines_to_check)
+            expect(line_check.errors_found).to eq true
+            expect(line_check.last_line_id).to eq lines_to_check.id
+          end
+
+          it 'does not check lines outside the provided scope' do
+            # Create a second user to generate more lines
+            create(:user, savings_balance: Money.new(200_00))
+
+            # Corrupt a line from the second user
+            second_user_line = DoubleEntry::Line.order(:id).last
+            DoubleEntry::Line.where(id: second_user_line.id).update_all('balance = balance + 1')
+
+            # Only check lines from the first user
+            first_user_line = DoubleEntry::Line.order(:id).first
+            lines_to_check = DoubleEntry::Line.where(id: first_user_line.id)
+            line_check = LineCheck.new.perform(lines_to_check: lines_to_check)
+            expect(line_check.errors_found).to eq false
+          end
+        end
+      end
     end
   end
 end

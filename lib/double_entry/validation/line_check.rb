@@ -13,14 +13,14 @@ module DoubleEntry
         new.perform(fixer: fixer)
       end
 
-      def perform(fixer: nil)
+      def perform(fixer: nil, lines_to_check: nil)
         log = ''
         current_line_id = nil
 
         active_accounts    = Set.new
         incorrect_accounts = Set.new
 
-        new_lines_since_last_run.find_each do |line|
+        (lines_to_check || new_lines_since_last_run).find_each do |line|
           incorrect_accounts << line.account unless running_balance_correct?(line, log)
           active_accounts << line.account
           current_line_id = line.id
