@@ -14,7 +14,7 @@ module DoubleEntry
   # code will create one.
   #
   # script/jack_hammer can be used to run concurrency tests on double_entry to
-  # validates that locking works properly.
+  # validate that locking works properly.
   module Locking
     include Configurable
 
@@ -145,7 +145,7 @@ module DoubleEntry
       # accounts to account balances, and return true.
       #
       # If one or more account balance records don't exist, set
-      # accounts_with_balances to the corresponding accounts, and return false.
+      # accounts_without_balances to the corresponding accounts, and return false.
       def grab_locks
         account_balances = @accounts.map { |account| AccountBalance.find_by_account(account, lock: true) }
 

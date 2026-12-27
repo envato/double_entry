@@ -150,7 +150,7 @@ manually lock the accounts you're using:
 DoubleEntry.lock_accounts(account_a, account_b) do
   # Perhaps transfer some money
   DoubleEntry.transfer(Money.new(20_00), from: account_a, to: account_b, code: :purchase)
-  # Perform other tasks that should be commited atomically with the transfer of funds...
+  # Perform other tasks that should be committed atomically with the transfer of funds...
 end
 ```
 
@@ -252,7 +252,7 @@ end
 
 ## Testing with RSpec
 
-Transfering money needs to be run as a top level transaction. This conflicts with RSpec's default behavior of creating a new transaction for every test, causing an exception of type `DoubleEntry::Locking::LockMustBeOutermostTransaction` to be raised. This behavior may be disabled by adding the following lines into your `rails_helper.rb`.
+Transferring money needs to be run as a top level transaction. This conflicts with RSpec's default behavior of creating a new transaction for every test, causing an exception of type `DoubleEntry::Locking::LockMustBeOutermostTransaction` to be raised. This behavior may be disabled by adding the following lines into your `rails_helper.rb`.
 
 ```ruby
 RSpec.configure do |config|
